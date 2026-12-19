@@ -264,6 +264,18 @@ button{font:inherit;cursor:pointer}
 .mosaico .tile-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%}
 .mosaico .tile-foto.big{grid-column:1/-1;aspect-ratio:16/10}
 .mosaico .tile-foto:not(.big){aspect-ratio:4/5}
+
+/* visor: la imagen protagonista, botones discretos, todo dentro de la pantalla */
+#vw{height:100dvh;max-height:100dvh;overflow:hidden}
+.vt{padding:max(8px,env(safe-area-inset-top)) 14px 2px}
+#vx{width:44px;height:44px;font-size:20px}
+#vs{flex:1;min-height:0;width:100%}
+#vi{max-width:100%;max-height:100%}
+.vn{width:46px;height:46px;margin-top:-23px;font-size:22px;background:rgba(11,4,7,.35)}
+#vp{left:6px}#vn{right:6px}
+.vb{flex-wrap:nowrap;padding:8px 12px max(30px,env(safe-area-inset-bottom));gap:10px}
+.vb .ib{width:46px;height:46px;flex:none;font-size:22px}
+#vd{flex:1;min-width:0;padding:14px 8px;font-size:13px;letter-spacing:.1em;white-space:nowrap;border-radius:999px}
 </style>
 </head>
 <body class="pre">
