@@ -322,6 +322,14 @@ button{font:inherit;cursor:pointer}
 /* ajuste: texto del regalo en una sola línea y frase aún más cerca */
 .portada-msg{top:29%}
 #open{white-space:nowrap;max-width:none;width:max-content;font-size:min(5vw,20px)}
+
+
+/* efecto pedido: mensaje en dos renglones que aparece y desaparece suave,
+   y solo la mano titilando en la mitad del regalo */
+#open{white-space:normal;width:200px;max-width:62vw;text-align:center;font-size:min(4.6vw,18px);line-height:1.35;animation:mensajeSuave 3.4s ease-in-out infinite}
+@keyframes mensajeSuave{0%,100%{opacity:.2}50%{opacity:1}}
+#open::after{position:absolute;left:50%;bottom:calc(100% + 70px);margin:0;font-size:38px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.7));animation:manoTitila 1.1s ease-in-out infinite}
+@keyframes manoTitila{0%,100%{opacity:.3;transform:translateX(-50%) scale(.92)}50%{opacity:1;transform:translateX(-50%) scale(1.1)}}
 </style>
 </head>
 <body class="pre">
