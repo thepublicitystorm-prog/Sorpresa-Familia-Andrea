@@ -298,6 +298,14 @@ button{font:inherit;cursor:pointer}
 .enc-sub .enc-lin{display:block}
 #sepg{color:#f3d894;text-shadow:0 0 12px rgba(255,210,110,.9);animation:sepBrillo 2.6s ease-in-out infinite}
 @keyframes sepBrillo{0%,100%{opacity:.65}50%{opacity:1}}
+
+/* firma final de la galería */
+.firma-final{position:relative;z-index:1;text-align:center;padding:26px 16px 64px;background:radial-gradient(ellipse 85% 100% at 50% 45%,rgba(20,4,8,.5),rgba(20,4,8,0) 72%)}
+.firma-sep{color:#f3d894;font-size:18px;text-shadow:0 0 12px rgba(255,210,110,.9);animation:sepBrillo 2.6s ease-in-out infinite}
+.firma-nombre{margin:12px 0 0;font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:800;font-size:min(8vw,34px);line-height:1.15;background:linear-gradient(100deg,#fff3c4,#e8c56b 35%,#fffbe8 50%,#e8c56b 65%,#b8892f);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:encShine 5s ease-in-out infinite;filter:drop-shadow(0 3px 10px rgba(0,0,0,.65))}
+.firma-frase{margin:10px 0 0;font-family:Jost,system-ui,sans-serif;font-weight:600;font-size:min(4.3vw,16px);letter-spacing:.06em;color:#fff6dd;text-shadow:0 2px 8px rgba(0,0,0,.75)}
+.firma-corazon{margin-top:14px;color:#e8c56b;font-size:26px;text-shadow:0 0 16px rgba(255,210,110,.85);animation:firmaLatido 1.8s ease-in-out infinite}
+@keyframes firmaLatido{0%,100%{transform:scale(1)}30%{transform:scale(1.18)}45%{transform:scale(1.05)}}
 </style>
 </head>
 <body class="pre">
@@ -341,6 +349,12 @@ button{font:inherit;cursor:pointer}
  </header>
  <div class="sep" id="sepg">✦</div>
  <div class="mosaico" id="mosaico" aria-label="Mosaico de fotografías"></div>
+ <div class="firma-final" aria-label="Firma de Andrea">
+  <div class="firma-sep">✦</div>
+  <p class="firma-nombre">Con cariño, de Andrea</p>
+  <p class="firma-frase">¡Feliz Navidad, familia!</p>
+  <div class="firma-corazon">♥</div>
+ </div>
 </section>
 
 <div id="sh">🔊 Toca la pantalla para activar el sonido</div>
