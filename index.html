@@ -340,7 +340,7 @@ button{font:inherit;cursor:pointer}
 #vd{flex:0 1 auto;padding:10px 22px;min-height:40px;font-size:12px;letter-spacing:.14em}
 
 /* stickers interactivos */
-#vst{position:absolute;right:14px;bottom:calc(max(30px,env(safe-area-inset-bottom)) + 66px);z-index:4;border:1px solid rgba(232,197,107,.65);background:rgba(11,4,7,.62);color:#ffe9a8;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;letter-spacing:.04em;backdrop-filter:blur(6px)}
+#vst{position:absolute;left:50%;transform:translateX(-50%);animation:vstPulse 2.2s ease-in-out infinite;bottom:calc(max(30px,env(safe-area-inset-bottom)) + 66px);z-index:4;border:1px solid rgba(232,197,107,.65);background:rgba(11,4,7,.62);color:#ffe9a8;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;letter-spacing:.04em;backdrop-filter:blur(6px)}
 #stTray{position:absolute;left:10px;right:10px;bottom:calc(max(30px,env(safe-area-inset-bottom)) + 112px);z-index:5;display:none;gap:8px;overflow-x:auto;padding:10px;background:rgba(10,20,14,.82);border:1px solid rgba(232,197,107,.45);border-radius:18px;backdrop-filter:blur(8px);scrollbar-width:none}
 #stTray.on{display:flex}#stTray::-webkit-scrollbar{display:none}
 #stTray button{flex:none;width:86px;height:64px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.06);padding:4px}
@@ -351,6 +351,7 @@ button{font:inherit;cursor:pointer}
 .stk.sel{outline:2px dashed rgba(255,233,168,.9);outline-offset:3px;border-radius:8px}
 .stk .stDel{position:absolute;top:-14px;right:-14px;width:28px;height:28px;border-radius:50%;border:1px solid #fff;background:#c0392b;color:#fff;font-size:14px;line-height:1;display:none;z-index:2}
 .stk.sel .stDel{display:block}
+@keyframes vstPulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.07)}}
 </style>
 </head>
 <body class="pre">
@@ -631,7 +632,7 @@ const stTray = $('#stTray'), stLayer = $('#stLayer');
 STICKERS.forEach(src=>{ const b=document.createElement('button'); b.setAttribute('aria-label','Poner sticker'); const im=document.createElement('img'); im.src=src; im.alt=''; im.loading='lazy'; b.appendChild(im); b.onclick=()=>stAdd(src); stTray.appendChild(b); });
 $('#vst').onclick = e => { e.stopPropagation(); stTray.classList.toggle('on'); };
 function stItems(){ return stPorFoto[cur] || (stPorFoto[cur]=[]); }
-function stAdd(src){ const it=stItems(); it.push({src,x:.5,y:.78,w:.62,rot:0}); stSel=it.length-1; stRender(); chime(); if(it.length===1) toast('Arrastra el sticker · dos dedos para agrandar y girar · ✕ para borrar'); }
+function stAdd(src){ stTray.classList.remove('on'); const it=stItems(); it.push({src,x:.5,y:.78,w:.62,rot:0}); stSel=it.length-1; stRender(); chime(); if(it.length===1) toast('Arrastra el sticker · dos dedos para agrandar y girar · ✕ para borrar'); }
 function stRect(){ stLayer.style.left=vi.offsetLeft+'px'; stLayer.style.top=vi.offsetTop+'px'; stLayer.style.width=vi.offsetWidth+'px'; stLayer.style.height=vi.offsetHeight+'px'; }
 function stRender(){ stRect(); stLayer.innerHTML=''; stItems().forEach((it,i)=>{ const d=document.createElement('div'); d.className='stk'+(i===stSel?' sel':''); const W=vi.offsetWidth*it.w; d.style.width=W+'px'; d.style.left=(vi.offsetWidth*it.x-W/2)+'px'; const im=document.createElement('img'); im.src=it.src; im.alt=''; d.appendChild(im); const del=document.createElement('button'); del.className='stDel'; del.textContent='✕'; del.setAttribute('aria-label','Borrar sticker'); del.onpointerdown=e=>e.stopPropagation(); del.onclick=e=>{e.stopPropagation(); stItems().splice(i,1); stSel=-1; stRender();}; d.appendChild(del); d.style.top='0px'; d.style.transform='rotate('+it.rot+'deg)'; stLayer.appendChild(d); const setTop=()=>{ d.style.top=(vi.offsetHeight*it.y-d.offsetHeight/2)+'px'; }; if(im.complete) setTop(); else im.onload=setTop; stGestos(d,it,i); }); }
 function stGestos(d,it,i){ const pts=new Map(); let start=null;
