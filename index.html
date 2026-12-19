@@ -428,7 +428,7 @@ const CONFIG = {
   portada: { fases: ['¡Familia!', 'La Navidad Trae', 'Una Bonita Sorpresa', 'Para Ustedes.'], boton: 'Toca el regalo para continuar' },
   tarjeta: { textoPildora: 'Toca aquí para ver tu detalle' },
   cierre: { frase: 'Los mejores detalles no siempre vienen envueltos. Algunos se convierten en recuerdos para toda la vida.' },
-  fotos: [ { archivo: 'familia-1.jpg', alt: 'Fotografía 1' }, { archivo: 'familia-2.jpg', alt: 'Fotografía 2' }, { archivo: 'familia-3.jpg', alt: 'Fotografía 3' }, { archivo: 'familia-4.jpg', alt: 'Fotografía 4' }, { archivo: 'familia-5.jpg', alt: 'Fotografía 5' }, { archivo: 'familia-6.jpg', alt: 'Fotografía 6' }, { archivo: 'familia-7.jpg', alt: 'Fotografía 7' }, { archivo: 'familia-8.jpg', alt: 'Fotografía 8' }, { archivo: 'familia-9.jpg', alt: 'Fotografía 9' }, { archivo: 'familia-10.jpg', alt: 'Fotografía 10' }, { archivo: 'familia-11.jpg', alt: 'Fotografía 11' } ],
+  fotos: [ { archivo: 'familia-1.jpg', alt: 'Fotografía 1' }, { archivo: 'familia-2.jpg', alt: 'Fotografía 2' }, { archivo: 'familia-3.jpg', alt: 'Fotografía 3' }, { archivo: 'familia-4.jpg', alt: 'Fotografía 4' }, { archivo: 'familia-5.jpg', alt: 'Fotografía 5' }, { archivo: 'familia-6.jpg', alt: 'Fotografía 6' }, { archivo: 'familia-7.jpg', alt: 'Fotografía 7' }, { archivo: 'familia-8.jpg', alt: 'Fotografía 8' }, { archivo: 'familia-9.jpg', alt: 'Fotografía 9' }, { archivo: 'familia-10.jpg', alt: 'Fotografía 10' }, { archivo: 'familia-11.jpg', alt: 'Fotografía 11' }, { archivo: 'familia-12.jpg', alt: 'Fotografía 12' } ],
   credito: 'WhatsApp: @thepublicitystorm',
   oferta: { pregunta: '¿Te gustaría tener una sesión fotográfica personalizada para ti o para regalar? Contáctanos.', whatsapp: '34610735953', mensaje: 'Hola, quiero solicitar mi Experiencia Fotográfica Digital, sin salir de casa. 📸✨' },
   musica: { activa: true, volumen: 0.15 },
@@ -516,7 +516,7 @@ function kick() { if (started) return; initAudio(); if (!AC) { started = true; $
 /* ---- fotos (se descodifican solo al abrir el detalle) ---- */
 /* Fotos 1 a 5: archivos aparte (foto-1.jpg a foto-5.jpg), no incrustadas en
    base64, para no superar el límite de 25 MiB de GitHub. */
-const FOTOS_URL = { 0: 'familia-1.jpg', 1: 'familia-2.jpg', 2: 'familia-3.jpg', 3: 'familia-4.jpg', 4: 'familia-5.jpg', 5: 'familia-6.jpg', 6: 'familia-7.jpg', 7: 'familia-8.jpg', 8: 'familia-9.jpg', 9: 'familia-10.jpg', 10: 'familia-11.jpg' };
+const FOTOS_URL = { 0: 'familia-1.jpg', 1: 'familia-2.jpg', 2: 'familia-3.jpg', 3: 'familia-4.jpg', 4: 'familia-5.jpg', 5: 'familia-6.jpg', 6: 'familia-7.jpg', 7: 'familia-8.jpg', 8: 'familia-9.jpg', 9: 'familia-10.jpg', 10: 'familia-11.jpg', 11: 'familia-12.jpg' };
 const cache = [], urls = [];
 /* precarga de las fotos en segundo plano para que la galería abra al instante */
 window.addEventListener('load', () => { const pre = () => Object.values(FOTOS_URL).forEach(u => { const im = new Image(); im.src = u; }); if ('requestIdleCallback' in window) requestIdleCallback(pre, { timeout: 3000 }); else setTimeout(pre, 1200); });
@@ -560,7 +560,7 @@ function buildMosaic() {
   const m = $('#mosaico');
   CONFIG.fotos.forEach((f, i) => {
     const b = document.createElement('button');
-    b.className = 'tile-foto' + (i === 0 || i >= CONFIG.fotos.length - 2 ? ' big' : '');
+    b.className = 'tile-foto' + (i === 0 || i === 9 ? ' big' : '');
     b.setAttribute('aria-label', 'Ver ' + f.alt);
     b.innerHTML = '<img alt="' + f.alt + '" src="' + url(i) + '" draggable="false">';
     b.onclick = () => openV(i);
