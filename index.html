@@ -650,7 +650,7 @@ addEventListener('pointerup',stUp); addEventListener('pointercancel',stUp);
 function stRenderSel(){ [...stLayer.children].forEach((d,i)=>d.classList.toggle('sel',i===stSel)); }
 vi.addEventListener('load',()=>{ stSel=-1; stTray.classList.remove('on'); requestAnimationFrame(stRender); });
 addEventListener('resize',()=>{ if($('#vw').classList.contains('on')) stRender(); });
-vs.addEventListener('pointerdown',e=>{ if(e.target===vi||e.target===vs){ stSel=-1; stRenderSel(); } },true);
+vs.addEventListener('pointerdown',e=>{ if(e.target===vi||e.target===vs){ if(stSel>=0) swBlock=true; stSel=-1; stRenderSel(); } },true);
 async function dlConStickers(i){ const items=stPorFoto[i]||[]; if(!items.length) return dl(i);
  toast('Preparando tu foto con stickers…'); chime();
  try{ const foto=await new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=FOTOS_URL[i]; });
