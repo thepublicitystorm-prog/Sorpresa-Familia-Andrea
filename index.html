@@ -617,7 +617,7 @@ function zoom(f) { sc = Math.min(5, Math.max(1, sc * f)); if (sc === 1) tx = ty 
 $('#vx').onclick = closeV; $('#vp').onclick = () => openV(cur - 1); $('#vn').onclick = () => openV(cur + 1);   $('#vd').onclick = () => dl(cur);
 addEventListener('keydown', e => { if (!$('#vw').classList.contains('on')) return; if (e.key === 'Escape') closeV(); if (e.key === 'ArrowLeft') openV(cur - 1); if (e.key === 'ArrowRight') openV(cur + 1); });
 const vs = $('#vs'); /* foto fija: sin zoom ni arrastre; solo deslizar izquierda/derecha para cambiar de foto */
-let swY=0, swBlock=false; vs.addEventListener('pointerdown', e => { ptr.set(e.pointerId, e); sx = e.clientX; swY = e.clientY; sw = 0; swBlock = (typeof stSel !== 'undefined' && stSel >= 0) || (typeof stTray !== 'undefined' && stTray.classList.contains('on')); });
+let swY=0, swBlock=false; vs.addEventListener('pointerdown', e => { ptr.set(e.pointerId, e); sx = e.clientX; swY = e.clientY; sw = 0; swBlock = swBlock || (typeof stSel !== 'undefined' && stSel >= 0) || (typeof stTray !== 'undefined' && stTray.classList.contains('on')); });
 vs.addEventListener('pointermove', e => { if (!ptr.has(e.pointerId)) return; ptr.set(e.pointerId, e); if (ptr.size === 1) sw = e.clientX - sx; else sw = 0; });
 const up = e => { const dy = Math.abs(e.clientY - swY); ptr.delete(e.pointerId); if (!ptr.size && !swBlock && Math.abs(sw) > 140 && Math.abs(sw) > dy * 1.6) openV(cur + (sw < 0 ? 1 : -1)); sw = 0; }; vs.addEventListener('pointerup', up); vs.addEventListener('pointercancel', up);
 
@@ -650,7 +650,7 @@ addEventListener('pointerup',stUp); addEventListener('pointercancel',stUp);
 function stRenderSel(){ [...stLayer.children].forEach((d,i)=>d.classList.toggle('sel',i===stSel)); }
 vi.addEventListener('load',()=>{ stSel=-1; stTray.classList.remove('on'); requestAnimationFrame(stRender); });
 addEventListener('resize',()=>{ if($('#vw').classList.contains('on')) stRender(); });
-vs.addEventListener('pointerdown',e=>{ if(e.target===vi||e.target===vs){ if(stSel>=0) swBlock=true; stSel=-1; stRenderSel(); } },true);
+vs.addEventListener('pointerdown',e=>{ swBlock=false; if(e.target===vi||e.target===vs){ if(stSel>=0) swBlock=true; stSel=-1; stRenderSel(); } },true);
 async function dlConStickers(i){ const items=stPorFoto[i]||[]; if(!items.length) return dl(i);
  toast('Preparando tu foto con stickers…'); chime();
  try{ const foto=await new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=FOTOS_URL[i]; });
