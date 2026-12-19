@@ -285,6 +285,19 @@ button{font:inherit;cursor:pointer}
 .cierre-btn{margin-top:18px;padding:13px 22px;min-height:0;font-size:13px;letter-spacing:.04em;white-space:nowrap;border-radius:999px;background:linear-gradient(180deg,#f3d894,#e8c56b 55%,#c99b3f);animation:cierrePulso 2.8s ease-in-out infinite}
 .cierre-x{width:36px;height:36px;top:10px;right:10px}
 .arroba-verde{color:#39ff14;font-weight:700;text-shadow:0 0 8px rgba(57,255,20,.95),0 0 18px rgba(57,255,20,.55)}
+
+/* sin botón de sonido: la música suena con el primer toque */
+#snd{display:none!important}
+/* encabezado de galería rediseñado, mismo espacio, más impacto */
+.encabezado{padding:6px 14px 2px;background:radial-gradient(ellipse 90% 100% at 50% 42%,rgba(20,4,8,.55),rgba(20,4,8,0) 72%);border-radius:24px}
+.enc-titulo{font-size:min(7.4vw,31px);line-height:1.18;filter:drop-shadow(0 3px 10px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(255,205,100,.35))}
+.enc-titulo .enc-lin{display:block;background:linear-gradient(100deg,#fff3c4 0%,#e8c56b 32%,#fffbe8 50%,#e8c56b 68%,#b8892f 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:encShine 5s ease-in-out infinite}
+.enc-titulo .enc-lin:nth-child(2){font-size:1.14em}
+@keyframes encShine{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+.enc-sub{margin-top:10px;font-family:Jost,system-ui,sans-serif;font-weight:600;font-size:min(4.3vw,16px);letter-spacing:.05em;color:#fff6dd;text-shadow:0 2px 8px rgba(0,0,0,.75),0 0 14px rgba(255,205,100,.35)}
+.enc-sub .enc-lin{display:block}
+#sepg{color:#f3d894;text-shadow:0 0 12px rgba(255,210,110,.9);animation:sepBrillo 2.6s ease-in-out infinite}
+@keyframes sepBrillo{0%,100%{opacity:.65}50%{opacity:1}}
 </style>
 </head>
 <body class="pre">
