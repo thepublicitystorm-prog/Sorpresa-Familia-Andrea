@@ -374,7 +374,7 @@ const $ = s => document.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, K = RM ? .25 : 1, T = (ms, f) => setTimeout(f, ms * K);
 for (const [k, v] of Object.entries(CONFIG.colores)) document.documentElement.style.setProperty('--' + k, v);
 $('#fase1 .ftxt').textContent = CONFIG.portada.fases[0]; $('#fase2 .ftxt').textContent = CONFIG.portada.fases[1]; $('#fase3 .ftxt').textContent = CONFIG.portada.fases[2]; $('#fase4 .ftxt').textContent = CONFIG.portada.fases[3]; $('#c-s-txt').textContent = CONFIG.destinataria; $('#open').textContent = CONFIG.portada.boton; $('#pillTxt').textContent = CONFIG.tarjeta.textoPildora;
- $('#cierre-frase').textContent = CONFIG.cierre.frase; $('#pieFijo').innerHTML = 'WhatsApp: <span class="arroba-verde">@</span>thepublicitystorm'; $('#burbujaPie').textContent = CONFIG.oferta.pregunta;
+ $('#cierre-frase').textContent = CONFIG.cierre.frase; $('#pieFijo').innerHTML = 'WhatsApp:&nbsp;<span class="arroba-verde">@</span>thepublicitystorm'; $('#burbujaPie').textContent = CONFIG.oferta.pregunta;
 const N = CONFIG.fotos.length;
 
 /* (caja 3D de la portada eliminada en la v6) */
