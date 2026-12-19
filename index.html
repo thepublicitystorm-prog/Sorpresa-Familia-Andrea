@@ -557,7 +557,7 @@ function buildMosaic() {
    Al cerrar el visor con las 5 vistas, sale el cierre: el mensaje, el
    botón pequeño animado para volver al mosaico y descargar. Solo una vez. */
 const vistas = new Set(); let cierreMostrado = false;
-function mostrarCierre() { if (vistas.size < 1) return; cierreMostrado = true; const ov = document.getElementById('cierreOv'); ov.classList.add('on'); document.body.classList.add('lock'); }
+function mostrarCierre() { if (cierreMostrado || vistas.size < 1) return; cierreMostrado = true; const ov = document.getElementById('cierreOv'); ov.classList.add('on'); document.body.classList.add('lock'); }
 function ocultarCierre() { const ov = document.getElementById('cierreOv'); ov.classList.remove('on'); document.body.classList.remove('lock'); const t = document.querySelectorAll('.mosaico .tile-foto')[cur]; if (t) t.scrollIntoView({ block: 'nearest' }); }
 document.getElementById('cierreBtn').onclick = ocultarCierre;
 document.getElementById('cierreX').onclick = ocultarCierre;
@@ -597,7 +597,7 @@ burbuja.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' 
 let cur = 0, sc = 1, tx = 0, ty = 0, pd = 0, sx = 0, sw = 0; const ptr = new Map(), vi = $('#vi'), ap = () => vi.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
 function vt(fn) { if (!RM && document.startViewTransition) { try { document.startViewTransition(fn); return; } catch (e) {} } fn(); }
 function openV(i) { if (i >= N) { closeV(); return; } cur = (i + N) % N; const wasOpen = document.getElementById('vw').classList.contains('on'); const apply = () => { vistas.add(cur); vi.src = url(cur); vi.alt = CONFIG.fotos[cur].alt; document.getElementById('vbg').style.backgroundImage = `url("${url(cur)}")`; document.getElementById('vc').textContent = (cur + 1) + ' / ' + N; sc = 1; tx = ty = 0; ap(); document.getElementById('vw').classList.add('on'); document.body.classList.add('lock'); }; if (!wasOpen) vt(apply); else apply(); chime(); }
-function closeV() { vt(() => { document.getElementById('vw').classList.remove('on'); document.body.classList.remove('lock'); }); const t = document.querySelectorAll('.mosaico .tile-foto')[cur]; if (t) t.scrollIntoView({ block: 'nearest' }); if (vistas.size >= 1) T(500, mostrarCierre); }
+function closeV() { vt(() => { document.getElementById('vw').classList.remove('on'); document.body.classList.remove('lock'); }); const t = document.querySelectorAll('.mosaico .tile-foto')[cur]; if (t) t.scrollIntoView({ block: 'nearest' }); if (!cierreMostrado && vistas.size >= 1) T(500, mostrarCierre); }
 function zoom(f) { sc = Math.min(5, Math.max(1, sc * f)); if (sc === 1) tx = ty = 0; ap(); }
 $('#vx').onclick = closeV; $('#vp').onclick = () => openV(cur - 1); $('#vn').onclick = () => openV(cur + 1);   $('#vd').onclick = () => dl(cur);
 addEventListener('keydown', e => { if (!$('#vw').classList.contains('on')) return; if (e.key === 'Escape') closeV(); if (e.key === 'ArrowLeft') openV(cur - 1); if (e.key === 'ArrowRight') openV(cur + 1); });
