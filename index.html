@@ -310,6 +310,14 @@ button{font:inherit;cursor:pointer}
 /* cierre mínimo: solo Feliz Navidad, sin ampliar espacios */
 #reveal{padding-bottom:44px}
 .firma-sola{position:relative;z-index:1;text-align:center;margin:16px auto 0;padding:0 16px;font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:800;font-size:min(7vw,30px);letter-spacing:.02em;background:linear-gradient(100deg,#fff3c4,#e8c56b 35%,#fffbe8 50%,#e8c56b 65%,#b8892f);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:encShine 5s ease-in-out infinite;filter:drop-shadow(0 3px 10px rgba(0,0,0,.65))}
+
+/* portada: botón transparente sobre el regalo, frase más cerca */
+#sh{display:none!important}
+.portada-msg{top:25.5%}
+#open{background:transparent!important;background-image:none!important;border:0;box-shadow:none;color:#fff6dd;font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:700;font-size:min(5.6vw,22px);letter-spacing:.02em;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 18px rgba(255,210,110,.55);padding:14px 22px;min-height:0;animation:regaloPulso 2.2s ease-in-out infinite}
+#open::after{content:"👆";margin-left:8px;font-style:normal;display:inline-block;animation:manitoToca 1.4s ease-in-out infinite}
+@keyframes regaloPulso{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+@keyframes manitoToca{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 </style>
 </head>
 <body class="pre">
@@ -383,7 +391,7 @@ button{font:inherit;cursor:pointer}
    Para crear un detalle nuevo, edita solo este bloque y el de FOTOS (al final). */
 const CONFIG = {
   destinataria: '',
-  portada: { fases: ['¡Familia!', 'La Navidad Trae', 'Una Bonita Sorpresa', 'Para Ustedes.'], boton: 'Toca Aquí Para Continuar' },
+  portada: { fases: ['¡Familia!', 'La Navidad Trae', 'Una Bonita Sorpresa', 'Para Ustedes.'], boton: 'Toca el regalo para continuar' },
   tarjeta: { textoPildora: 'Toca aquí para ver tu detalle' },
   cierre: { frase: 'Los mejores detalles no siempre vienen envueltos. Algunos se convierten en recuerdos para toda la vida.' },
   fotos: [ { archivo: 'familia-1.jpg', alt: 'Fotografía 1' }, { archivo: 'familia-2.jpg', alt: 'Fotografía 2' }, { archivo: 'familia-3.jpg', alt: 'Fotografía 3' }, { archivo: 'familia-4.jpg', alt: 'Fotografía 4' }, { archivo: 'familia-5.jpg', alt: 'Fotografía 5' }, { archivo: 'familia-6.jpg', alt: 'Fotografía 6' }, { archivo: 'familia-7.jpg', alt: 'Fotografía 7' }, { archivo: 'familia-8.jpg', alt: 'Fotografía 8' }, { archivo: 'familia-9.jpg', alt: 'Fotografía 9' }, { archivo: 'familia-10.jpg', alt: 'Fotografía 10' } ],
