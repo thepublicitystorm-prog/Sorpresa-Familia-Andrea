@@ -615,10 +615,10 @@ function closeV() { vt(() => { document.getElementById('vw').classList.remove('o
 function zoom(f) { sc = Math.min(5, Math.max(1, sc * f)); if (sc === 1) tx = ty = 0; ap(); }
 $('#vx').onclick = closeV; $('#vp').onclick = () => openV(cur - 1); $('#vn').onclick = () => openV(cur + 1);   $('#vd').onclick = () => dl(cur);
 addEventListener('keydown', e => { if (!$('#vw').classList.contains('on')) return; if (e.key === 'Escape') closeV(); if (e.key === 'ArrowLeft') openV(cur - 1); if (e.key === 'ArrowRight') openV(cur + 1); });
-const vs = $('#vs'); vs.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false }); vs.addEventListener('dblclick', () => { sc > 1 ? (sc = 1, tx = ty = 0) : sc = 2.5; ap(); });
-vs.addEventListener('pointerdown', e => { vs.setPointerCapture(e.pointerId); ptr.set(e.pointerId, e); sx = e.clientX; sw = 0; if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pd = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); } });
-vs.addEventListener('pointermove', e => { if (!ptr.has(e.pointerId)) return; const o = ptr.get(e.pointerId); ptr.set(e.pointerId, e); if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (pd) zoom(d / pd); pd = d; } else if (sc > 1) { tx += e.clientX - o.clientX; ty += e.clientY - o.clientY; ap(); } else sw = e.clientX - sx; });
-const up = e => { ptr.delete(e.pointerId); pd = 0; if (sc === 1 && !ptr.size && Math.abs(sw) > 70) openV(cur + (sw < 0 ? 1 : -1)); sw = 0; }; vs.addEventListener('pointerup', up); vs.addEventListener('pointercancel', up);
+const vs = $('#vs'); /* foto fija: sin zoom ni arrastre; solo deslizar izquierda/derecha para cambiar de foto */
+let swY=0; vs.addEventListener('pointerdown', e => { ptr.set(e.pointerId, e); sx = e.clientX; swY = e.clientY; sw = 0; });
+vs.addEventListener('pointermove', e => { if (!ptr.has(e.pointerId)) return; ptr.set(e.pointerId, e); if (ptr.size === 1) sw = e.clientX - sx; else sw = 0; });
+const up = e => { const dy = Math.abs(e.clientY - swY); ptr.delete(e.pointerId); if (!ptr.size && Math.abs(sw) > 70 && Math.abs(sw) > dy) openV(cur + (sw < 0 ? 1 : -1)); sw = 0; }; vs.addEventListener('pointerup', up); vs.addEventListener('pointercancel', up);
 
 /* botones magnéticos (ratón) */
 document.querySelectorAll('.btn:not(#open)').forEach(b => { b.addEventListener('pointermove', e => { if (RM || e.pointerType !== 'mouse') return; const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .25}px)`; }); b.addEventListener('pointerleave', () => { b.style.transform = ''; }); });
