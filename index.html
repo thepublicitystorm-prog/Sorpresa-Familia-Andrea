@@ -332,6 +332,12 @@ button{font:inherit;cursor:pointer}
 @keyframes manoTitila{0%,100%{opacity:.3;transform:translateX(-50%) scale(.92)}50%{opacity:1;transform:translateX(-50%) scale(1.1)}}
 
 #open::after{bottom:calc(100% + 14px)}
+
+/* visor final: flechas abajo, descargar pequeño, X pequeña */
+#vx{width:34px;height:34px;font-size:15px}
+.vb{justify-content:center;gap:14px}
+.vb .vn{position:static;margin:0;width:44px;height:44px;font-size:24px;background:rgba(255,255,255,.08);border:1px solid rgba(232,197,107,.45)}
+#vd{flex:0 1 auto;padding:10px 22px;min-height:40px;font-size:12px;letter-spacing:.14em}
 </style>
 </head>
 <body class="pre">
@@ -375,7 +381,7 @@ button{font:inherit;cursor:pointer}
  </header>
  <div class="sep" id="sepg">✦</div>
  <div class="mosaico" id="mosaico" aria-label="Mosaico de fotografías"></div>
- <p class="firma-frase firma-sola">¡Feliz Navidad, familia!</p>
+ <p class="firma-frase firma-sola">¡Feliz Navidad, Familia!</p>
 </section>
 
 <div id="sh">🔊 Toca la pantalla para activar el sonido</div>
@@ -384,8 +390,7 @@ button{font:inherit;cursor:pointer}
 <div id="vw" role="dialog" aria-modal="true" aria-label="Visor de fotografías"><div id="vbg"></div>
  <div class="vt"><span id="vc" class="serif" style="font-size:22px"></span><button class="ib" id="vx" aria-label="Cerrar">✕</button></div>
  <div id="vs"><img id="vi" alt="" draggable="false"></div>
- <button class="ib vn" id="vp" aria-label="Anterior">‹</button><button class="ib vn" id="vn" aria-label="Siguiente">›</button>
- <div class="vb"><button class="ib" id="zo" aria-label="Reducir">−</button><button class="btn" id="vd">DESCARGAR EN ALTA CALIDAD</button><button class="ib" id="zi" aria-label="Ampliar">+</button></div></div>
+ <div class="vb"><button class="ib vn" id="vp" aria-label="Anterior">‹</button><button class="btn" id="vd">DESCARGAR</button><button class="ib vn" id="vn" aria-label="Siguiente">›</button></div></div>
  <div id="cierreOv" role="dialog" aria-modal="true" aria-label="Cierre del detalle">
   <div class="cierre-tarjeta">
    <button class="cierre-x" id="cierreX" aria-label="Cerrar">✕</button>
@@ -552,7 +557,7 @@ function buildMosaic() {
    Al cerrar el visor con las 5 vistas, sale el cierre: el mensaje, el
    botón pequeño animado para volver al mosaico y descargar. Solo una vez. */
 const vistas = new Set(); let cierreMostrado = false;
-function mostrarCierre() { if (cierreMostrado || vistas.size < 1) return; cierreMostrado = true; const ov = document.getElementById('cierreOv'); ov.classList.add('on'); document.body.classList.add('lock'); }
+function mostrarCierre() { if (vistas.size < 1) return; cierreMostrado = true; const ov = document.getElementById('cierreOv'); ov.classList.add('on'); document.body.classList.add('lock'); }
 function ocultarCierre() { const ov = document.getElementById('cierreOv'); ov.classList.remove('on'); document.body.classList.remove('lock'); const t = document.querySelectorAll('.mosaico .tile-foto')[cur]; if (t) t.scrollIntoView({ block: 'nearest' }); }
 document.getElementById('cierreBtn').onclick = ocultarCierre;
 document.getElementById('cierreX').onclick = ocultarCierre;
@@ -592,9 +597,9 @@ burbuja.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' 
 let cur = 0, sc = 1, tx = 0, ty = 0, pd = 0, sx = 0, sw = 0; const ptr = new Map(), vi = $('#vi'), ap = () => vi.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
 function vt(fn) { if (!RM && document.startViewTransition) { try { document.startViewTransition(fn); return; } catch (e) {} } fn(); }
 function openV(i) { cur = (i + N) % N; const wasOpen = document.getElementById('vw').classList.contains('on'); const apply = () => { vistas.add(cur); vi.src = url(cur); vi.alt = CONFIG.fotos[cur].alt; document.getElementById('vbg').style.backgroundImage = `url("${url(cur)}")`; document.getElementById('vc').textContent = (cur + 1) + ' / ' + N; sc = 1; tx = ty = 0; ap(); document.getElementById('vw').classList.add('on'); document.body.classList.add('lock'); }; if (!wasOpen) vt(apply); else apply(); chime(); }
-function closeV() { vt(() => { document.getElementById('vw').classList.remove('on'); document.body.classList.remove('lock'); }); const t = document.querySelectorAll('.mosaico .tile-foto')[cur]; if (t) t.scrollIntoView({ block: 'nearest' }); if (!cierreMostrado && vistas.size >= 1) T(500, mostrarCierre); }
+function closeV() { vt(() => { document.getElementById('vw').classList.remove('on'); document.body.classList.remove('lock'); }); const t = document.querySelectorAll('.mosaico .tile-foto')[cur]; if (t) t.scrollIntoView({ block: 'nearest' }); if (vistas.size >= 1) T(500, mostrarCierre); }
 function zoom(f) { sc = Math.min(5, Math.max(1, sc * f)); if (sc === 1) tx = ty = 0; ap(); }
-$('#vx').onclick = closeV; $('#vp').onclick = () => openV(cur - 1); $('#vn').onclick = () => openV(cur + 1); $('#zi').onclick = () => zoom(1.4); $('#zo').onclick = () => zoom(1 / 1.4); $('#vd').onclick = () => dl(cur);
+$('#vx').onclick = closeV; $('#vp').onclick = () => openV(cur - 1); $('#vn').onclick = () => openV(cur + 1);   $('#vd').onclick = () => dl(cur);
 addEventListener('keydown', e => { if (!$('#vw').classList.contains('on')) return; if (e.key === 'Escape') closeV(); if (e.key === 'ArrowLeft') openV(cur - 1); if (e.key === 'ArrowRight') openV(cur + 1); });
 const vs = $('#vs'); vs.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false }); vs.addEventListener('dblclick', () => { sc > 1 ? (sc = 1, tx = ty = 0) : sc = 2.5; ap(); });
 vs.addEventListener('pointerdown', e => { vs.setPointerCapture(e.pointerId); ptr.set(e.pointerId, e); sx = e.clientX; sw = 0; if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pd = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); } });
