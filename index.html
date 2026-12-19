@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#04160c">
-<title>Un detalle para ti</title>
+<title>¡Familia! La Navidad trae una bonita sorpresa para ustedes</title>
+<meta name="description" content="Una sesión fotográfica navideña de Andrea para la familia. Ábrela y disfruten sus imágenes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¡Familia! La Navidad trae una bonita sorpresa para ustedes">
+<meta property="og:description" content="Una sesión fotográfica navideña de Andrea para la familia. Ábrela y disfruten sus imágenes.">
+<meta property="og:image" content="https://thepublicitystorm-prog.github.io/Sorpresa-Familia-Andrea/familia-10.jpg">
+<meta property="og:url" content="https://thepublicitystorm-prog.github.io/Sorpresa-Familia-Andrea/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Playfair+Display:ital,wght@1,700;1,800&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <style>
@@ -58,11 +65,11 @@ button{font:inherit;cursor:pointer}
 .portada-estela.on{opacity:.75}
 .portada-estela.on path{stroke-dashoffset:0}
 /* el mensaje, en tres fases */
-.portada-msg{position:absolute;left:0;right:0;top:27%;z-index:3;text-align:center;pointer-events:none}
+.portada-msg{position:absolute;left:0;right:0;top:22%;z-index:3;text-align:center;pointer-events:none}
 .fase{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:800;line-height:1.1;margin:0;opacity:0;transform:translateY(14px);transition:opacity 1.4s var(--ease),transform 1.4s var(--ease)}
 .fase.on{opacity:1;transform:none}
-.f1,.f3{font-size:min(10.5vw,5.9svh);color:#fff6dd;text-shadow:0 2px 22px rgba(255,210,110,.4),0 1px 2px rgba(0,0,0,.4)}
-.f2{font-size:min(12vw,6.8svh)}
+.f1,.f3,.f4{font-size:min(9.5vw,5.4svh);color:#fff6dd;text-shadow:0 2px 22px rgba(255,210,110,.4),0 1px 2px rgba(0,0,0,.4)}
+.f2{font-size:min(11vw,6.2svh)}
 .f2 .ftxt{background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) 0% 0/260% 100% no-repeat,linear-gradient(180deg,#fff0b8,#e8c56b 55%,#b8892f);-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(255,205,100,.5))}
 .subrayado{display:block;width:46%;height:10px;margin:4px auto 0}
 .subrayado.sub2{width:58%}
@@ -273,7 +280,8 @@ button{font:inherit;cursor:pointer}
   <div class="portada-msg" id="portadaMsg">
    <p class="fase f1" id="fase1"><span class="ftxt"></span><svg class="subrayado" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2,8 Q50,13 98,5" fill="none" stroke="url(#estelaGrad)" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></p>
    <p class="fase f2" id="fase2"><span class="ftxt"></span></p>
-   <p class="fase f3" id="fase3"><span class="ftxt"></span><svg class="subrayado sub2" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2,7 Q50,12 98,6" fill="none" stroke="url(#estelaGrad)" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></p>
+   <p class="fase f3" id="fase3"><span class="ftxt"></span></p>
+   <p class="fase f4" id="fase4"><span class="ftxt"></span><svg class="subrayado sub2" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2,7 Q50,12 98,6" fill="none" stroke="url(#estelaGrad)" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg></p>
   </div>
   <p id="c-s"><span id="c-s-txt"></span></p>
   <button class="btn" id="open"></button>
@@ -294,8 +302,8 @@ button{font:inherit;cursor:pointer}
 
 <section id="reveal">
  <header class="encabezado" id="encabezado">
-  <h2 class="enc-titulo"><span class="enc-lin">Este es el Obsequio que</span><span class="enc-lin">Andrea Tiene Para Ti.</span></h2>
-  <p class="enc-sub"><span class="enc-lin">Una Sesión Fotográfica Navideña,</span><span class="enc-lin">Descarga y Disfruta Tus Imágenes.</span></p>
+  <h2 class="enc-titulo"><span class="enc-lin">Este es el Obsequio que</span><span class="enc-lin">Andrea Tiene Para Ustedes.</span></h2>
+  <p class="enc-sub"><span class="enc-lin">Una Sesión Fotográfica Navideña,</span><span class="enc-lin">Descarguen y Disfruten Sus Imágenes.</span></p>
  </header>
  <div class="sep" id="sepg">✦</div>
  <div class="mosaico" id="mosaico" aria-label="Mosaico de fotografías"></div>
@@ -314,8 +322,8 @@ button{font:inherit;cursor:pointer}
    <button class="cierre-x" id="cierreX" aria-label="Cerrar">✕</button>
    <svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".6" stop-color="#e8c56b"/><stop offset="1" stop-color="#b8892f"/></linearGradient></defs><path fill="url(#hg)" d="M12 21C5 15 1 11.5 1 7.2 1 4 3.5 2 6.2 2c2.3 0 4.2 1.3 5.8 3.5C13.6 3.3 15.5 2 17.8 2 20.5 2 23 4 23 7.2 23 11.5 19 15 12 21z"/></svg>
    <p class="serif cierre-frase" id="cierre-frase"></p>
-   <p class="cierre-ahora">Ahora puedes descargar tus fotografías</p>
-   <button class="btn cierre-btn" id="cierreBtn">Regresa y descarga tus fotografías</button>
+   <p class="cierre-ahora">Ahora pueden descargar sus fotografías</p>
+   <button class="btn cierre-btn" id="cierreBtn">Regresen y descarguen sus fotografías</button>
   </div>
  </div>
  <div id="pieFijo" class="pie-fijo" role="button" tabindex="0" aria-label="Oferta: sesión fotográfica personalizada. Toca para verla."></div>
@@ -328,7 +336,7 @@ button{font:inherit;cursor:pointer}
    Para crear un detalle nuevo, edita solo este bloque y el de FOTOS (al final). */
 const CONFIG = {
   destinataria: '',
-  portada: { fases: ['Familia,', 'esta sorpresa', 'es para ustedes'], boton: 'Toca Aquí Para Continuar' },
+  portada: { fases: ['¡Familia!', 'La Navidad Trae', 'Una Bonita Sorpresa', 'Para Ustedes.'], boton: 'Toca Aquí Para Continuar' },
   tarjeta: { textoPildora: 'Toca aquí para ver tu detalle' },
   cierre: { frase: 'Los mejores detalles no siempre vienen envueltos. Algunos se convierten en recuerdos para toda la vida.' },
   fotos: [ { archivo: 'familia-1.jpg', alt: 'Fotografía 1' }, { archivo: 'familia-2.jpg', alt: 'Fotografía 2' }, { archivo: 'familia-3.jpg', alt: 'Fotografía 3' }, { archivo: 'familia-4.jpg', alt: 'Fotografía 4' }, { archivo: 'familia-5.jpg', alt: 'Fotografía 5' }, { archivo: 'familia-6.jpg', alt: 'Fotografía 6' }, { archivo: 'familia-7.jpg', alt: 'Fotografía 7' }, { archivo: 'familia-8.jpg', alt: 'Fotografía 8' }, { archivo: 'familia-9.jpg', alt: 'Fotografía 9' }, { archivo: 'familia-10.jpg', alt: 'Fotografía 10' } ],
@@ -344,7 +352,7 @@ const CONFIG = {
 const $ = s => document.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, K = RM ? .25 : 1, T = (ms, f) => setTimeout(f, ms * K);
 for (const [k, v] of Object.entries(CONFIG.colores)) document.documentElement.style.setProperty('--' + k, v);
-$('#fase1 .ftxt').textContent = CONFIG.portada.fases[0]; $('#fase2 .ftxt').textContent = CONFIG.portada.fases[1]; $('#fase3 .ftxt').textContent = CONFIG.portada.fases[2]; $('#c-s-txt').textContent = CONFIG.destinataria; $('#open').textContent = CONFIG.portada.boton; $('#pillTxt').textContent = CONFIG.tarjeta.textoPildora;
+$('#fase1 .ftxt').textContent = CONFIG.portada.fases[0]; $('#fase2 .ftxt').textContent = CONFIG.portada.fases[1]; $('#fase3 .ftxt').textContent = CONFIG.portada.fases[2]; $('#fase4 .ftxt').textContent = CONFIG.portada.fases[3]; $('#c-s-txt').textContent = CONFIG.destinataria; $('#open').textContent = CONFIG.portada.boton; $('#pillTxt').textContent = CONFIG.tarjeta.textoPildora;
  $('#cierre-frase').textContent = CONFIG.cierre.frase; $('#pieFijo').textContent = CONFIG.credito; $('#burbujaPie').textContent = CONFIG.oferta.pregunta;
 const N = CONFIG.fotos.length;
 
@@ -421,6 +429,8 @@ function kick() { if (started) return; initAudio(); if (!AC) { started = true; $
    base64, para no superar el límite de 25 MiB de GitHub. */
 const FOTOS_URL = { 0: 'familia-1.jpg', 1: 'familia-2.jpg', 2: 'familia-3.jpg', 3: 'familia-4.jpg', 4: 'familia-5.jpg', 5: 'familia-6.jpg', 6: 'familia-7.jpg', 7: 'familia-8.jpg', 8: 'familia-9.jpg', 9: 'familia-10.jpg' };
 const cache = [], urls = [];
+/* precarga de las fotos en segundo plano para que la galería abra al instante */
+window.addEventListener('load', () => { const pre = () => Object.values(FOTOS_URL).forEach(u => { const im = new Image(); im.src = u; }); if ('requestIdleCallback' in window) requestIdleCallback(pre, { timeout: 3000 }); else setTimeout(pre, 1200); });
 function bytes(i) { if (cache[i]) return cache[i]; const s = atob(window.FOTOS[i]), u = new Uint8Array(s.length); for (let j = 0; j < s.length; j++) u[j] = s.charCodeAt(j); return cache[i] = u; }
 function url(i) { if (FOTOS_URL[i]) return FOTOS_URL[i]; if (!urls[i]) urls[i] = URL.createObjectURL(new Blob([bytes(i)], { type: 'image/png' })); return urls[i]; }
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 3200); }
@@ -461,7 +471,7 @@ function buildMosaic() {
   const m = $('#mosaico');
   CONFIG.fotos.forEach((f, i) => {
     const b = document.createElement('button');
-    b.className = 'tile-foto' + (i === 0 ? ' big' : '');
+    b.className = 'tile-foto' + (i === 0 || i === CONFIG.fotos.length - 1 ? ' big' : '');
     b.setAttribute('aria-label', 'Ver ' + f.alt);
     b.innerHTML = '<img alt="' + f.alt + '" src="' + url(i) + '" draggable="false">';
     b.onclick = () => openV(i);
@@ -585,7 +595,7 @@ document.querySelectorAll('.btn:not(#open)').forEach(b => { b.addEventListener('
    partículas doradas que flotan hacia arriba y el resplandor de la caja que
    respira. Nada brusco, todo lento y elegante. */
 (function () {
-  const fases = [document.getElementById('fase1'), document.getElementById('fase2'), document.getElementById('fase3')];
+  const fases = [document.getElementById('fase1'), document.getElementById('fase2'), document.getElementById('fase3'), document.getElementById('fase4')];
   const estela = document.getElementById('portadaEstela');
   /* bombillas sobre la guirnalda de la imagen (posiciones % del marco) */
   const BULBOS = [[12, 4], [24, 7], [36, 9], [50, 10], [63, 9], [76, 6], [88, 3]];
@@ -598,10 +608,11 @@ document.querySelectorAll('.btn:not(#open)').forEach(b => { b.addEventListener('
   if (RM) { mostrar(); fases.forEach(f => f.classList.add('on')); estela.classList.add('on'); document.getElementById('c-s').classList.add('on'); document.getElementById('open').classList.add('on'); return; }
   T(150, mostrar);
   T(1000, () => fases[0].classList.add('on'));
-  T(3500, () => fases[1].classList.add('on'));
-  T(6000, () => { fases[2].classList.add('on'); estela.classList.add('on'); });
-  T(7600, () => document.getElementById('c-s').classList.add('on'));
-  T(8600, () => document.getElementById('open').classList.add('on'));
+  T(3000, () => fases[1].classList.add('on'));
+  T(5000, () => fases[2].classList.add('on'));
+  T(7000, () => { fases[3].classList.add('on'); estela.classList.add('on'); });
+  T(8400, () => document.getElementById('c-s').classList.add('on'));
+  T(9200, () => document.getElementById('open').classList.add('on'));
 })();
 /* chispas doradas sobre la tarjeta, sutiles y lentas */
 (function () {
